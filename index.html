@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!--
+    Sreeya Studio — Hiring-ready Landing Page (Single file)
+    - Purpose: polished, production-looking landing page for a hiring assignment
+    - Sections: Nav, Hero, About, Services, Contact Form, Footer
+    - Tech: Tailwind CDN + Google Font (Inter). No build step required.
+    - Edit notes: search for EDIT: to find editable values (BRAND, EMAIL, IMAGE URLs, COLORS).
+  -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sreeya Studio — Front-end & UI</title>
+
+  <!-- Google Font (Inter) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root{
+      --primary: #0f172a; /* Slate-900 - text */
+      --brand: #4f46e5;   /* Indigo-600 */
+      --accent: #06b6d4;  /* Teal-400 */
+      --muted: #64748b;   /* Slate-500 */
+    }
+    html { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+    .card-hover { transition: transform .18s ease, box-shadow .18s ease; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(2,6,23,0.08); }
+    :focus { outline: 3px solid rgba(79,70,229,0.12); outline-offset: 3px; }
+    /* subtle glass effect for hero CTA */
+    .glass { background: rgba(255,255,255,0.72); backdrop-filter: blur(6px); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- ===============================
+       TOP: EDITABLE VALUES (search "EDIT:")
+       =============================== -->
+  <!-- EDIT: BRAND NAME -->
+  <!-- Brand: Sreeya Studio -->
+  <!-- EDIT: CONTACT EMAIL -->
+  <!-- CONTACT_EMAIL = hello@sreeyastudio.example -->
+  <!-- EDIT: HERO_IMAGE_URL (replace with Unsplash) -->
+  <!-- HERO_IMAGE_URL = https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1200 -->
+
+  <!-- NAVIGATION -->
+  <nav class="bg-white/80 backdrop-blur sticky top-0 z-50 border-b">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <!-- Brand -->
+          <a href="#home" class="flex items-center gap-3" aria-label="Sreeya Studio home">
+            <svg class="w-9 h-9 text-[color:var(--brand)]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2l3 6 6 .5-4.5 4 1 6-5.5-3-5.5 3 1-6L3 8.5 9 8 12 2z" fill="currentColor"/>
+            </svg>
+            <span class="font-semibold text-lg tracking-tight">Sreeya Studio</span>
+          </a>
+        </div>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center space-x-6">
+          <a href="#home" class="text-sm hover:text-[color:var(--brand)]">Home</a>
+          <a href="#services" class="text-sm hover:text-[color:var(--brand)]">Services</a>
+          <a href="#about" class="text-sm hover:text-[color:var(--brand)]">About</a>
+          <a href="#contact" class="text-sm hover:text-[color:var(--brand)]">Contact</a>
+          <a href="#contact" class="inline-flex items-center gap-2 px-4 py-2 bg-[color:var(--brand)] text-white rounded-md text-sm shadow-sm">Start a Project</a>
+        </div>
+
+        <!-- Mobile Toggle -->
+        <div class="md:hidden">
+          <button id="nav-toggle" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu" class="p-2 rounded-md">
+            <svg id="icon-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16"/>
+            </svg>
+            <svg id="icon-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden hidden border-t">
+      <div class="px-4 py-3 space-y-2">
+        <a href="#home" class="block py-2">Home</a>
+        <a href="#services" class="block py-2">Services</a>
+        <a href="#about" class="block py-2">About</a>
+        <a href="#contact" class="block py-2">Contact</a>
+        <a href="#contact" class="block py-2">
+          <span class="inline-block px-4 py-2 bg-[color:var(--brand)] text-white rounded-md">Start a Project</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="home" class="max-w-7xl mx-auto px-4 sm:px-6">
+
+    <!-- HERO -->
+    <header class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center py-16">
+      <div class="md:col-span-7 space-y-6">
+        <p class="inline-block px-3 py-1 text-xs font-medium bg-[color:var(--brand)]/10 text-[color:var(--brand)] rounded-full">Selected Work • Front-end</p>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[color:var(--primary)] leading-tight">
+          Pixel-perfect UI sections engineered for production
+        </h1>
+        <p class="text-lg text-slate-600 max-w-xl">
+          I design and deliver responsive, accessible UI components with clean, maintainable code — ready for hand-off or immediate deployment.
+        </p>
+
+        <div class="flex flex-wrap gap-3 items-center">
+          <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 bg-[color:var(--brand)] text-white rounded-lg shadow-sm hover:brightness-95">Start a Project</a>
+          <a href="#services" class="inline-flex items-center gap-2 px-5 py-3 border rounded-lg">View Services</a>
+        </div>
+
+        <dl class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-slate-600">
+          <div class="flex items-start gap-2">
+            <svg class="w-5 h-5 mt-0.5 text-[color:var(--brand)]" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><strong class="block text-slate-900">Production-ready</strong><span>Semantic markup, focus states, and responsive utilities.</span></div>
+          </div>
+          <div class="flex items-start gap-2">
+            <svg class="w-5 h-5 mt-0.5 text-[color:var(--brand)]" viewBox="0 0 24 24" fill="none"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <div><strong class="block text-slate-900">Consistent UI</strong><span>Reusable prompts produce consistent output every run.</span></div>
+          </div>
+          <div class="flex items-start gap-2">
+            <svg class="w-5 h-5 mt-0.5 text-[color:var(--brand)]" viewBox="0 0 24 24" fill="none"><path d="M12 20c4-3 8-6 8-10a8 8 0 10-16 0c0 4 4 7 8 10z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <div><strong class="block text-slate-900">Accessible</strong><span>Alt text and aria attributes included by default.</span></div>
+          </div>
+        </dl>
+      </div>
+
+      <!-- HERO IMAGE -->
+      <div class="md:col-span-5">
+        <!-- EDIT: Replace URL below with your preferred Unsplash image -->
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1200"
+             alt="Collaboration around interface design" class="rounded-2xl shadow-2xl w-full h-72 object-cover md:h-80" />
+      </div>
+    </header>
+
+    <!-- ABOUT / VALUE PROPOSITION -->
+    <section id="about" class="mb-10 bg-white rounded-xl p-6 shadow-sm">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div>
+          <h3 class="text-lg font-semibold text-slate-900">Design + Engineering</h3>
+          <p class="mt-2 text-sm text-slate-600">I craft UI sections that consider both visual design and maintainable front-end engineering practices.</p>
+        </div>
+
+        <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 border rounded-lg">
+            <h4 class="font-medium">Clear handoff</h4>
+            <p class="text-sm text-slate-600 mt-1">Componentized HTML & Tailwind utilities make handoff to engineers straightforward.</p>
+          </div>
+          <div class="p-4 border rounded-lg">
+            <h4 class="font-medium">Performance-aware</h4>
+            <p class="text-sm text-slate-600 mt-1">Lightweight markup and image best practices for fast loading pages.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="mb-12">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-bold text-slate-900">Services</h2>
+        <p class="text-sm text-slate-600">What I deliver for product teams and hiring assessments</p>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <article class="bg-white p-6 rounded-lg border card-hover">
+          <div class="flex items-start gap-4">
+            <div class="p-3 rounded-md bg-[color:var(--brand)]/10">
+              <svg class="w-6 h-6 text-[color:var(--brand)]" viewBox="0 0 24 24" fill="none"><path d="M12 2v20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-slate-900">Section Generation</h3>
+              <p class="text-sm text-slate-600 mt-1">Reproducible navigation, hero, features, form and footer sections.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-white p-6 rounded-lg border card-hover">
+          <div class="flex items-start gap-4">
+            <div class="p-3 rounded-md bg-[color:var(--brand)]/10">
+              <svg class="w-6 h-6 text-[color:var(--brand)]" viewBox="0 0 24 24" fill="none"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-slate-900">Responsive Patterns</h3>
+              <p class="text-sm text-slate-600 mt-1">Mobile-first layouts and consistent spacing scales for production use.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-white p-6 rounded-lg border card-hover">
+          <div class="flex items-start gap-4">
+            <div class="p-3 rounded-md bg-[color:var(--brand)]/10">
+              <svg class="w-6 h-6 text-[color:var(--brand)]" viewBox="0 0 24 24" fill="none"><path d="M12 4l4 8-4 8-4-8 4-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-slate-900">Accessibility</h3>
+              <p class="text-sm text-slate-600 mt-1">Semantic tags, alt text, and keyboard-accessible interactions included.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-white p-6 rounded-lg border card-hover">
+          <div class="flex items-start gap-4">
+            <div class="p-3 rounded-md bg-[color:var(--brand)]/10">
+              <svg class="w-6 h-6 text-[color:var(--brand)]" viewBox="0 0 24 24" fill="none"><path d="M12 20c4-3 8-6 8-10a8 8 0 10-16 0c0 4 4 7 8 10z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-slate-900">Customizable</h3>
+              <p class="text-sm text-slate-600 mt-1">Change colors, copy, and imagery quickly via Tailwind tokens.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT / LEAD FORM -->
+    <section id="contact" class="mb-20 bg-white rounded-xl p-6 shadow-sm">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Form -->
+        <form id="leadForm" class="space-y-4" novalidate>
+          <h3 class="text-lg font-semibold">Interested in working together?</h3>
+          <p class="text-sm text-slate-600">Share a short brief and an approximate timeline — I'll respond within 24 hours.</p>
+
+          <div>
+            <label for="fullname" class="block text-sm font-medium">Full name</label>
+            <input id="fullname" name="fullname" type="text" required minlength="2" placeholder="Your full name" class="mt-1 block w-full rounded-md border p-3" />
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-medium">Work email</label>
+            <input id="email" name="email" type="email" required placeholder="name@company.com" class="mt-1 block w-full rounded-md border p-3" />
+          </div>
+
+          <div>
+            <label for="company" class="block text-sm font-medium">Company (optional)</label>
+            <input id="company" name="company" type="text" placeholder="Company name" class="mt-1 block w-full rounded-md border p-3" />
+          </div>
+
+          <div>
+            <label for="message" class="block text-sm font-medium">Message</label>
+            <textarea id="message" name="message" rows="5" required placeholder="Brief project description and timeline" class="mt-1 block w-full rounded-md border p-3"></textarea>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button type="submit" class="px-6 py-3 bg-[color:var(--brand)] text-white rounded-md shadow-sm">Send message</button>
+            <button type="reset" class="px-4 py-2 border rounded-md">Reset</button>
+          </div>
+        </form>
+
+        <!-- Contact details -->
+        <aside class="space-y-4">
+          <div>
+            <h4 class="font-semibold">Contact</h4>
+            <p class="text-sm text-slate-600 mt-2">Email: <a href="mailto:hello@sreeyastudio.example" class="text-[color:var(--brand)]">hello@sreeyastudio.example</a></p>
+            <p class="text-sm text-slate-600">Phone: <a href="tel:+911234567890" class="text-[color:var(--brand)]">+91 12345 67890</a></p>
+          </div>
+
+          <div>
+            <h4 class="font-semibold">Process</h4>
+            <p class="text-sm text-slate-600 mt-2">Discovery → Design → Handoff. I provide clean code and design notes for every section.</p>
+          </div>
+
+          <div>
+            <h4 class="font-semibold">Privacy</h4>
+            <p class="text-sm text-slate-600 mt-2">This demo does not send data externally. For production, wire the form to a secure backend or form provider.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div>
+        <div class="flex items-center gap-2">
+          <svg class="w-8 h-8 text-[color:var(--brand)]" viewBox="0 0 24 24" fill="none"><path d="M12 2l3 6 6 .5-4.5 4 1 6-5.5-3-5.5 3 1-6L3 8.5 9 8 12 2z" fill="currentColor"/></svg>
+          <span class="text-lg font-semibold">Sreeya Studio</span>
+        </div>
+        <p class="text-sm text-slate-400 mt-3">Design-led front-end work — clean code, great UX.</p>
+      </div>
+
+      <div class="flex justify-between md:col-span-2">
+        <div>
+          <h5 class="font-semibold">Quick links</h5>
+          <ul class="mt-3 space-y-2 text-sm text-slate-400">
+            <li><a href="#home" class="hover:text-white">Home</a></li>
+            <li><a href="#services" class="hover:text-white">Services</a></li>
+            <li><a href="#contact" class="hover:text-white">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="font-semibold">Follow</h5>
+          <div class="mt-3 flex gap-3">
+            <a href="#" aria-label="Twitter" class="p-2 rounded-md hover:bg-slate-800">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 01-3.14 1.53A4.48 4.48 0 0012 7.6v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c13 8 27-4 27-16a9.9 9.9 0 00-.08-1.78A7.72 7.72 0 0023 3z"/></svg>
+            </a>
+            <a href="#" aria-label="LinkedIn" class="p-2 rounded-md hover:bg-slate-800">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11.02 0zM3 7.75h4v13H3zM9 7.75h3.8v1.77h.05c.53-1 1.82-2.05 3.76-2.05 4.02 0 4.76 2.64 4.76 6.07V20.5H20V14.7c0-1.38 0-3.16-1.92-3.16-1.92 0-2.22 1.5-2.22 3.05V20.5H11V7.75z"/></svg>
+            </a>
+            <a href="#" aria-label="GitHub" class="p-2 rounded-md hover:bg-slate-800">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 000 12.6c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.5-1.2-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1 1.6.7 1.9 1.1 1.4-1 .9-1.9.6-2.1-2.6-.3-5.3-1.3-5.3-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.4 0 0 1-.3 3.4 1.2a11.2 11.2 0 016.2 0c2.4-1.5 3.4-1.2 3.4-1.2.6 1.8.2 3.1.1 3.4.8.8 1.2 1.9 1.2 3.2 0 4.6-2.7 5.6-5.3 5.9.6.5 1.1 1.4 1.1 2.8v4.2c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-800/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 text-sm text-slate-400">
+        © <span id="year"></span> Sreeya Studio — All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- SUCCESS TOAST (accessible) -->
+  <div id="toast" class="fixed right-4 bottom-6 bg-emerald-600 text-white px-4 py-3 rounded-lg shadow-lg hidden" role="status" aria-live="polite">
+    Message sent — thank you!
+  </div>
+
+  <!-- INLINE JS -->
+  <script>
+    // Set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('nav-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!expanded));
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    // Form handling
+    (function(){
+      const form = document.getElementById('leadForm');
+      const toast = document.getElementById('toast');
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        // Show accessible toast
+        toast.classList.remove('hidden');
+        toast.focus();
+        setTimeout(()=>{ toast.classList.add('hidden'); }, 3500);
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
